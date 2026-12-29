@@ -2,7 +2,11 @@ import os
 import requests
 import gradio as gr
 
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
+
+API_URL = os.getenv(
+    "API_URL",
+    "https://bike-prediction-2.onrender.com"
+)
 
 def predict(year, month, day, hour, temperature, humidity, wind,
             visibility, dew, solar, rainfall, snowfall,
@@ -72,5 +76,5 @@ with gr.Blocks(title="Bike Rental Demand Prediction") as demo:
 if __name__ == "__main__":
     demo.launch(
     server_name="0.0.0.0",
-    server_port=int(os.getenv("PORT", "7860"))
+    server_port=int(os.getenv("PORT", "10000"))
 )
